@@ -1,0 +1,57 @@
+﻿=== KIEM THU 4 TRUONG HOP TREN SERVER (TRUOC KHI SUA) ===
+
+--- Case 1: Phong khong ton tai (roomId: 9999) ---
+Payload: {"roomId":9999,"owner":"Nam","title":"Thu phong","date":"2027-04-05","startTime":"09:00","endTime":"10:00"}
+HTTP/1.1 400 Bad Request
+content-type: application/json; charset=utf-8
+Date: Wed, 30 Dec 2026 02:32:36 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"Thông tin chưa hợp lệ"}
+
+--- Case 2a: Noi dung chi gom dau cach (title: '   ') ---
+Payload: {"roomId":1,"owner":"Nam","title":"   ","date":"2027-04-05","startTime":"09:00","endTime":"10:00"}
+HTTP/1.1 201 Created
+content-type: application/json; charset=utf-8
+Date: Wed, 30 Dec 2026 02:32:36 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"ok":true}
+
+--- Case 2b: Ten nguoi dat chi gom dau cach (owner: '   ') ---
+Payload: {"roomId":1,"owner":"   ","title":"Thu ten","date":"2027-04-05","startTime":"10:00","endTime":"11:00"}
+HTTP/1.1 201 Created
+content-type: application/json; charset=utf-8
+Date: Wed, 30 Dec 2026 02:32:36 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"ok":true}
+
+--- Case 3: Ngay khong ton tai (date: '2030-02-31') ---
+Payload: {"roomId":1,"owner":"Nam","title":"Thu ngay","date":"2030-02-31","startTime":"09:00","endTime":"10:00"}
+HTTP/1.1 201 Created
+content-type: application/json; charset=utf-8
+Date: Wed, 30 Dec 2026 02:32:36 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"ok":true}
+
+--- Case 4: Trung gio trong cung phong (roomId: 1, 2027-03-15 09:30-10:30 trung voi 09:00-10:00) ---
+Payload: {"roomId":1,"owner":"Linh","title":"Thu trung gio","date":"2027-03-15","startTime":"09:30","endTime":"10:30"}
+HTTP/1.1 409 Conflict
+content-type: application/json; charset=utf-8
+Date: Wed, 30 Dec 2026 02:32:36 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"Phòng đã có người đặt trong giờ này"}
+
